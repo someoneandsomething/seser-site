@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seser</title>
+<meta name="description" content="Seser. Coming soon.">
+<style>
+  :root { --bg: #f1f3f6; --text: #292f40; --muted: #5d667a; --accent: #7b72c9; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0b1117; --text: #e6edf2; --muted: #98a6b5; --accent: #a3d5d0; }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px;
+  }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(40px, 9vw, 72px); letter-spacing: 0.35em; padding-left: 0.35em; margin: 0 0 12px; }
+  p { margin: 0; color: var(--muted); }
+  .line { width: 48px; height: 1px; background: var(--accent); margin: 24px auto; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer { position: fixed; bottom: 22px; left: 0; right: 0; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--muted); margin: 0 10px; }
+</style>
+</head>
+<body>
+  <h1>SESER</h1>
+  <p>Coming soon.</p>
+  <div class="line"></div>
+  <p><a href="#" class="reveal" data-u="collaboration" data-d="seser.co">Show email address</a><noscript> (please enable JavaScript to see it)</noscript></p>
+  <footer>
+    <a href="privacy.html">Privacy</a>
+  </footer>
+<script>
+document.querySelectorAll('a.reveal').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    var m = a.dataset.u + '@' + a.dataset.d;
+    a.textContent = m;
+    a.href = 'mailto:' + m;
+  }, { once: true });
+});
+</script>
+</body>
+</html>

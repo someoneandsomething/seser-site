@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Reset your password · Seser</title>
+<style>
+  @font-face { font-family: Manrope; src: url('/fonts/manrope-latin.woff2') format('woff2'); font-display: swap; }
+  html, body { margin: 0; min-height: 100%; background: #06080E; color: #F4F2F0; font-family: Manrope, Helvetica, Arial, sans-serif; }
+  main { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px 24px; box-sizing: border-box; }
+  .mark { font-size: 24px; letter-spacing: 0.4em; padding-left: 0.4em; margin-bottom: 40px; }
+  h1 { font-weight: 300; font-size: 30px; margin: 0 0 14px; }
+  p { color: #AEB8C8; font-size: 16px; line-height: 1.6; max-width: 360px; margin: 0 auto; }
+  .line { width: 48px; height: 1px; background: #B3E8D9; margin: 26px auto; }
+  form { width: 100%; max-width: 340px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  input { height: 48px; box-sizing: border-box; border-radius: 6px; border: 1px solid #30424D; background: #10151D; color: #F4F2F0; padding: 0 14px; font-size: 16px; font-family: inherit; }
+  input:focus { outline: none; border-color: #B3E8D9; }
+  button { height: 48px; border: 0; border-radius: 6px; background: #A3D5D0; color: #0B1117; font-size: 16px; font-family: inherit; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  .msg { min-height: 20px; font-size: 14px; color: #F2A7A7; margin: 0; }
+  .hint { font-size: 13px; color: #7E8A99; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="mark">SESER</div>
+
+  <section id="checking"><p>One moment…</p></section>
+
+  <section id="form-box" hidden>
+    <h1>Choose a new password.</h1>
+    <div class="line"></div>
+    <form id="form" novalidate>
+      <input id="pw1" type="password" autocomplete="new-password" placeholder="New password" maxlength="72" aria-label="New password">
+      <input id="pw2" type="password" autocomplete="new-password" placeholder="Repeat new password" maxlength="72" aria-label="Repeat new password">
+      <p class="msg" id="msg" role="alert"></p>
+      <button id="go" type="submit">Save password</button>
+      <p class="hint">12 to 72 characters.</p>
+    </form>
+  </section>
+
+  <section id="done" hidden>
+    <h1>All set.</h1>
+    <div class="line"></div>
+    <p>Your password has been changed. Open the Seser app and sign in with it.</p>
+  </section>
+
+  <section id="expired" hidden>
+    <h1>This link has expired.</h1>
+    <div class="line"></div>
+    <p>Reset links work once and only for a short time. Open the Seser app, tap "Forgot password?" and we'll send you a fresh one.</p>
+  </section>
+</main>
+<script src="/reset-config.js"></script>
+<script src="/vendor/supabase.js"></script>
+<script src="/reset.js"></script>
+</body>
+</html>
